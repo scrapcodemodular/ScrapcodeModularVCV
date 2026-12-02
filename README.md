@@ -1,8 +1,6 @@
 # Scrapcode Modular for VCV Rack
 
-Scrapcode Modular is one Rack 2 plugin containing five modules. Each module's name and short description below match its VCV Rack metadata.
-
-These VCV Rack modules are ports of Scrapcode Modular's real hardware modules, available at [scrapcode.co.uk](https://scrapcode.co.uk).
+Scrapcode Modular is a Rack 2 plugin containing five modules - each of which is a port of one of Scrapcode Modular's real hardware modules, available at [scrapcode.co.uk](https://scrapcode.co.uk).
 
 ## Modules
 
