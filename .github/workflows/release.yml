@@ -1,0 +1,133 @@
+name: Build and publish VCV Rack packages
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RACK_PLUGIN_TOOLCHAIN_DIR: /home/build/rack-plugin-toolchain
+  RACK_SDK_VERSION: latest
+
+jobs:
+  test:
+    name: DSP tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: make test
+
+  build-cross:
+    name: ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/qno/rack-plugin-toolchain-win-linux
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [win-x64, lin-x64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build plugin package
+        working-directory: ${{ env.RACK_PLUGIN_TOOLCHAIN_DIR }}
+        env:
+          PLUGIN_DIR: ${{ github.workspace }}
+        run: make plugin-build-${{ matrix.platform }}
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: ${{ env.RACK_PLUGIN_TOOLCHAIN_DIR }}/plugin-build
+          if-no-files-found: error
+          retention-days: 7
+
+  build-mac:
+    name: mac-${{ matrix.arch }}
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packaging dependency
+        run: brew install zstd
+      - name: Download Rack SDK
+        run: |
+          curl -fsSL \
+            "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-mac-${{ matrix.arch }}.zip" \
+            -o "$RUNNER_TEMP/Rack-SDK.zip"
+          unzip -q "$RUNNER_TEMP/Rack-SDK.zip" -d "$HOME"
+      - name: Build plugin package
+        run: |
+          case "${{ matrix.arch }}" in
+            x64) export CROSS_COMPILE=x86_64-apple-darwin ;;
+            arm64) export CROSS_COMPILE=arm64-apple-darwin ;;
+            *) echo "Unsupported macOS architecture: ${{ matrix.arch }}" >&2; exit 1 ;;
+          esac
+          export RACK_DIR="$HOME/Rack-SDK"
+          make dep
+          make dist
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-${{ matrix.arch }}
+          path: dist/*.vcvplugin
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build-cross, build-mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release tag and plugin versions
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          manifest_version = json.loads(Path("plugin.json").read_text())["version"]
+          makefile = Path("Makefile").read_text()
+          match = re.search(r"^VERSION\s*:=\s*(\S+)\s*$", makefile, re.MULTILINE)
+          if not match:
+              raise SystemExit("Could not find VERSION in Makefile")
+          makefile_version = match.group(1)
+          tag = os.environ["GITHUB_REF_NAME"]
+
+          if manifest_version != makefile_version:
+              raise SystemExit(
+                  f"plugin.json version {manifest_version} does not match Makefile version {makefile_version}"
+              )
+          if tag != f"v{manifest_version}":
+              raise SystemExit(
+                  f"Tag {tag} must match plugin version v{manifest_version}"
+              )
+          PY
+      - name: Download platform packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-packages
+          merge-multiple: true
+      - name: Publish release and packages
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: release-packages/**/*.vcvplugin

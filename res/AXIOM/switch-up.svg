@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17.43 21.53">
+  <g id="Hardware">
+    <polygon fill="#a4a7a8" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" points="8.72 1.54 .13 6.5 .13 16.42 8.72 21.38 17.31 16.42 17.31 6.5 8.72 1.54"/>
+    <circle fill="#bbbdbc" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" cx="8.72" cy="11.46" r="7.09"/>
+    <circle fill="#131819" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" cx="8.72" cy="11.46" r="4.25"/>
+    <g>
+      <circle fill="#8c8f8f" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" cx="8.72" cy="3.67" r="3.54"/>
+      <polyline fill="#8c8f8f" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" points="12.26 3.67 11.55 11.46 5.88 11.46 5.17 3.67"/>
+      <circle fill="#8c8f8f" stroke="#131819" stroke-miterlimit="10" stroke-width=".25" cx="8.72" cy="11.46" r="2.83"/>
+      <rect fill="#8c8f8f" x="5.92" y="8.1" width="5.58" height="2.42"/>
+      <rect fill="#8c8f8f" x="5.94" y="10" width=".51" height="1.5" transform="translate(-.87 .55) rotate(-4.74)"/>
+      <rect fill="#8c8f8f" x="10.83" y="9.98" width=".66" height="1.54" transform="translate(1.03 -.97) rotate(5.23)"/>
+    </g>
+    <circle fill="#bbbdbc" cx="8.72" cy="3.67" r="3.47"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#525252"/>
+      <stop offset="1" stop-color="#393939"/>
+    </linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#898989"/>
+      <stop offset="1" stop-color="#515151"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#737373"/>
+      <stop offset="1" stop-color="#555555"/>
+    </linearGradient>
+  </defs>
+  <circle cx="7.5" cy="7.5" r="7" fill="#3b3b3b"/>
+  <circle cx="7.5" cy="7.5" r="6.5" fill="url(#rim)"/>
+  <circle cx="7.5" cy="7.5" r="5.81" fill="url(#surface)"/>
+  <circle cx="7.5" cy="7.5" r="5.36" fill="url(#face)"/>
+  <path d="M6.97 3.85h1.06c.09 0 .16.06.17.15l.23 1.96c.04.3.28.54.58.58l1.96.23c.09.01.15.08.15.17v1.05c0 .09-.06.16-.15.17l-1.96.23c-.3.04-.54.28-.58.58l-.23 1.96c-.01.09-.08.15-.17.15H6.97c-.09 0-.16-.06-.17-.15l-.23-1.96c-.04-.3-.28-.54-.58-.58l-1.96-.23c-.09-.01-.15-.08-.15-.17V6.94c0-.09.06-.16.15-.17l1.96-.23c.3-.04.54-.28.58-.58l.23-1.96c.01-.09.08-.15.17-.15z" fill="#2e2e2e"/>
+</svg>
