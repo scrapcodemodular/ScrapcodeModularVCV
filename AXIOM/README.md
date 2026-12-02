@@ -9,13 +9,13 @@ For the hardware control overview, see the [AXIOM Quickstart Guide (PDF)](https:
 
 The **Hits** control sets the number of triggers in a lane. The secondary control is interpreted by the selected mode:
 
-- **Steps:** each lane sets its own sequence length.
-- **Split:** Lane 1 sets the shared length; Lanes 2-4 set their offsets.
-- **Offset:** every lane uses 16 steps, and each secondary control sets its offset.
+- **Mode switch — Steps:** each lane's secondary control sets that lane's sequence length.
+- **Mode switch — Split:** Lane 1's secondary control sets a shared length; Lanes 2-4 set their offsets within it.
+- **Mode switch — Offset:** every lane uses 16 steps, and each secondary control sets that lane's offset.
 
 Independent lane lengths let the rhythms move in and out of phase.
 
-The internal clock is adjustable from 20 to 240 BPM. **Link** controls whether its ticks advance the lanes. The **Next Step** input advances them independently of Link, and the **Reset** input returns all lanes to their starting position.
+The internal clock is adjustable from 20 to 240 BPM and continues to produce Clock output pulses whether **Link** is Off or On. Turn **Link** On to let internal clock ticks advance all lanes; turn it Off to keep the clock running without advancing the sequences. The **Next Step** input advances the lanes independently of Link, and the **Reset** input returns them to their starting positions.
 
 ## Connections and display
 
