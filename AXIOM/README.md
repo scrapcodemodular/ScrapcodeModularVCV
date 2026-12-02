@@ -1,6 +1,6 @@
 # AXIOM - Euclidean Rhythm Generator
 
-AXIOM spreads a selected number of hits across four independent rhythmic lanes. Set each lane's cycle length or starting offset to create patterns that shift against one another, and advance them from the internal clock or an external trigger. Using lengths of 13, 14, 15, and 16 steps gives a combined cycle of 21,840 steps. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-axiom)
+AXIOM spreads a selected number of hits across four independent rhythmic lanes. Set each lane's cycle length or starting offset to create patterns that shift against one another, and advance them from the internal clock or an external trigger. Using lengths of 13, 14, 15, and 16 steps gives a combined cycle of 21,840 steps - potentially taking a very very long time to repeat! [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-axiom)
 
 AXIOM is a VCV Rack port of the real AXIOM hardware module, available at [scrapcode.co.uk](https://scrapcode.co.uk).
 For the hardware control overview, see the [AXIOM Quickstart Guide (PDF)](https://www.scrapcode.co.uk/_files/ugd/a0d7ec_cc196e451fee4256a309e1a3ca6faea1.pdf).
