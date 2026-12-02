@@ -12,7 +12,9 @@ Scrapcode Modular is a Rack 2 plugin containing ports of the Scrapcode Modular h
 
 If you have any questions or problems, please contact info@scrapcode.co.uk
 
-## Download and install
+![Scrapcode Modules](<res/Scrapcode Modular VCV.png>)
+
+## Download and installation
 
 Download the package matching your operating system and CPU from the most recent Release. To install it manually, close Rack, choose **Help > Open user folder** in Rack, and copy the `.vcvplugin` file into the matching `plugins-<OS>-<CPU>` folder (for example, `plugins-win-x64` or `plugins-mac-arm64`). Rack extracts the package when it starts; restart Rack after copying it.
 
