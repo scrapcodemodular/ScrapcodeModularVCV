@@ -1,6 +1,10 @@
 # Changelog
 
-This is the first changelog entry for the current plugin version; earlier release history is not included.
+Release history before 2.0.15 is not included.
+
+## 2.0.16 - 2026-12-02
+
+- Adds a source-code link to the plugin manifest and updates module documentation with hardware descriptions and quickstart references.
 
 ## 2.0.15 - 2026-11-28
 

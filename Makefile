@@ -1,5 +1,5 @@
 SLUG := scrapcode-modular
-VERSION := 2.0.15
+VERSION := 2.0.16
 SOURCES += code/plugin.cpp \
 	AXIOM/code/Axiom.cpp \
 	WONK/code/Wonk.cpp \
