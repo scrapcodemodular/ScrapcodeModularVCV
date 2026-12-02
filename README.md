@@ -14,7 +14,7 @@ If you have any questions or problems, please contact info@scrapcode.co.uk
 
 ## Download and install
 
-Download the package matching your operating system and CPU. To install it manually, close Rack, choose **Help > Open user folder** in Rack, and copy the `.vcvplugin` file into the matching `plugins-<OS>-<CPU>` folder (for example, `plugins-win-x64` or `plugins-mac-arm64`). Rack extracts the package when it starts; restart Rack after copying it.
+Download the package matching your operating system and CPU from the most recent Release. To install it manually, close Rack, choose **Help > Open user folder** in Rack, and copy the `.vcvplugin` file into the matching `plugins-<OS>-<CPU>` folder (for example, `plugins-win-x64` or `plugins-mac-arm64`). Rack extracts the package when it starts; restart Rack after copying it.
 
 
 ## Alternative faceplates
