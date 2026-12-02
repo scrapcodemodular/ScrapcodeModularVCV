@@ -1,8 +1,9 @@
 # QUATT - Multenuverter
 
-QUATT combines four attenuverters with a buffered multiple. Each channel scales its input from inverted polarity through silence to full level, while the normalled input chain distributes signals to following channels. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-quatt)
+QUATT combines four attenuverters with a buffered multiple: each channel can reduce or invert its signal, while buffering lets a source feed multiple outputs without the passive level loss of a simple split. The first input is normalled to +10 V, so the module can also provide a static voltage. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-quatt)
 
 QUATT is a VCV Rack port of the real QUATT hardware module, available at [scrapcode.co.uk](https://scrapcode.co.uk).
+For the hardware control overview, see the [QUATT Quickstart Guide (PDF)](https://www.scrapcode.co.uk/_files/ugd/a0d7ec_23d84aab7c8a4db6987c024873408fee.pdf).
 
 ## Controls and signal flow
 
@@ -17,5 +18,7 @@ QUATT is monophonic. Each input uses only its first channel, and all outputs are
 Choose **Classic faceplate** or **Blackout faceplate** from the module's right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork.
 
 The visible jack artwork is paired with active Rack patch points. QUATT's knobs use AXIOM's small-knob graphic.
+
+The physical module is 6 HP and 30 mm deep, with a listed draw of 22 mA at +12 V, 10 mA at -12 V, and 0 mA at +5 V. These are hardware specifications, not VCV Rack requirements.
 
 Build, test, and install QUATT with the other modules from the [combined plugin root](../README.md).

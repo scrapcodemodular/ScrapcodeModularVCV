@@ -1,8 +1,9 @@
 # WONK - Quad Envelope Generator
 
-WONK provides four independent envelope lanes with shared Attack and Release controls. The Wonk control bends their times in opposite directions: increasing it lengthens the upper lanes and shortens the lower lanes; decreasing it does the reverse. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-wonk)
+WONK is a four-lane envelope generator with shared Attack and Release controls. Its Wonk control offsets lane times in opposite directions: increasing it lengthens the upper envelopes while shortening the lower ones, and decreasing it reverses that relationship. The hardware offers Attack-Release, Hold-Release, and Loop modes. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-wonk)
 
 WONK is a VCV Rack port of the real WONK hardware module, available at [scrapcode.co.uk](https://scrapcode.co.uk).
+For the hardware control overview, see the [WONK Quickstart Guide (PDF)](https://www.scrapcode.co.uk/_files/ugd/a0d7ec_f0b3c26b58644b918fc8139a05ab2d91.pdf).
 
 ## Controls
 
@@ -25,6 +26,8 @@ The right-click menu provides three hardware-jumper settings, all off by default
 Without these options, Loop ranges from 20 ms to 4 s and Release from 20 ms to 1.2 s. The H-R attack/hold range is 2 ms to 1.2 s; its attack stage is fixed at 10 ms.
 
 WONK's LED brightness updates are limited to 60 Hz; envelope processing and Rack's global rendering frame rate are unchanged.
+
+The physical module is 8 HP and 44 mm deep, with a listed draw of 18 mA at +12 V, 4 mA at -12 V, and 18 mA at +5 V. These are hardware specifications, not VCV Rack requirements.
 
 ## Faceplates
 

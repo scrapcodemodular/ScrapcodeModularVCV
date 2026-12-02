@@ -1,8 +1,9 @@
 # X - Compact Passive Multiple
 
-X is a four-section passive multiple with four inputs and twelve outputs. Each input is split to three adjacent outputs. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-x)
+X is a passive four-section multiple with four inputs and twelve outputs. Each section fans its signal out to three outputs, and the normalled inputs can combine sections into common layouts such as one 1x12, two 1x6 splits, four 1x3 splits, or a mixed arrangement. The physical module draws no power. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-x)
 
 X is a VCV Rack port of the real X hardware module, available at [scrapcode.co.uk](https://scrapcode.co.uk).
+For the hardware control overview, see the [X Quickstart Guide (PDF)](https://www.scrapcode.co.uk/_files/ugd/a0d7ec_3f53c2ca6fc04dd7a9adf641251575e4.pdf).
 
 ## Signal routing
 
@@ -17,5 +18,7 @@ X is monophonic. Each input uses only its first channel, and all outputs are mon
 Choose **Classic faceplate** or **Blackout faceplate** from the module's right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork.
 
 The faceplate artwork supplies the visible jacks; transparent Rack patch points are aligned over them.
+
+The physical module is 4 HP and 13 mm deep. These are hardware specifications, not VCV Rack requirements.
 
 Build, test, and install X with the other modules from the [combined plugin root](../README.md).

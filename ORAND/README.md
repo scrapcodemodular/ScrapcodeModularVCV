@@ -1,8 +1,9 @@
 # ORAND - Passive Logic Gates
 
-ORAND contains two three-input OR gates and two two-input AND gates. They are passive-style logic circuits intended primarily for trigger and gate signals; experimenting with CV or audio can produce other results. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-orand)
+ORAND combines two OR gates and two AND gates in a passive logic module. It is designed primarily for trigger and gate signals, though other CV or audio sources can produce different results. As with passive diode logic, signal levels can drop through the circuit. [ModularGrid listing](https://modulargrid.net/e/scrapcode-modular-orand)
 
 ORAND is a VCV Rack port of the real ORAND hardware module, available at [scrapcode.co.uk](https://scrapcode.co.uk).
+See the manufacturer's [manuals and DIY instructions](https://www.scrapcode.co.uk/manuals-and-diy-instructions) for hardware documentation.
 
 ## Logic and normaling
 
