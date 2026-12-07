@@ -21,7 +21,9 @@ Download the package matching your operating system and CPU from the most recent
 
 ## Alternative faceplates
 
-Each module offers Classic and Blackout faceplates in its right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork regardless of the saved faceplate choice.
+Each module offers Classic and Blackout faceplate options in its right-click menu.  Choosing one of these will override Rack's **View > Use dark panels if available** preference, which will otherwise select the Blackout panel when active, and Classic when not active.
+
+This behaviour is shared across all Scrapcode modules by default, but their settings can be unlinked by unchecking "Apply to all Scrapcode modules" in the right-click menu.
 
 
 ## License
