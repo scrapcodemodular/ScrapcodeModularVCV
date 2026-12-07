@@ -8,8 +8,6 @@
 
 - Adds Default, Classic, and Blackout faceplate choices, with Default following Rack's dark-panel preference.
 
-Release history before 2.0.15 is not included.
-
 ## 2.0.16 - 2026-12-02
 
 - Adds a source-code link to the plugin manifest and updates module documentation with hardware descriptions and quickstart references.
@@ -21,3 +19,5 @@ Release history before 2.0.15 is not included.
 - Adds Classic and Blackout faceplates, with Rack's dark-panel preference support.
 - Limits visual updates to 60 Hz and caches AXIOM display rendering and WONK time mapping.
 - Licenses the plugin under GNU GPL version 3 or any later version.
+
+## Release history before 2.0.15 is not included.
