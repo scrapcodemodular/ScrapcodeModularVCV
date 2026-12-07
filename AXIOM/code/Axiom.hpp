@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstdint>
 
+#include "faceplate.hpp"
 #include "plugin.hpp"
 #include "axiom_dsp.hpp"
 
@@ -64,7 +65,7 @@ struct Axiom : Module {
 	float clockPhase = 0.f;
 	float tempo = 120.f;
 	axiom::Mode mode = axiom::Mode::SPLIT;
-	bool blackoutPanel = false;
+	faceplate::Mode faceplateMode = faceplate::Mode::DEFAULT;
 	std::atomic<std::uint64_t> displayLanes[axiom::kLaneCount];
 	std::atomic<std::uint16_t> displayStatus;
 

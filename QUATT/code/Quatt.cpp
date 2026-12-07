@@ -28,8 +28,9 @@ struct QuattPanel : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		const bool useBlackoutPanel =
-			settings::preferDarkPanels || (module && module->blackoutPanel);
+		const faceplate::Mode mode = faceplate::policy.effectiveMode(
+			module ? module->faceplateMode : faceplate::Mode::DEFAULT);
+		const bool useBlackoutPanel = faceplate::usesBlackout(mode, settings::preferDarkPanels);
 		const char* panelPath = useBlackoutPanel
 			? "res/QUATT/QUATT-panel-blackout.png" : "res/QUATT/QUATT-panel.png";
 		std::shared_ptr<window::Image> image =
@@ -104,14 +105,20 @@ void Quatt::process(const ProcessArgs&) {
 
 json_t* Quatt::dataToJson() {
 	json_t* rootJ = json_object();
-	json_object_set_new(rootJ, "blackoutPanel", json_boolean(blackoutPanel));
+	json_object_set_new(rootJ, "faceplate", json_string(faceplate::modeName(faceplateMode)));
 	return rootJ;
 }
 
 void Quatt::dataFromJson(json_t* rootJ) {
-	json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
-	if (json_is_boolean(panelJ)) {
-		blackoutPanel = json_is_true(panelJ);
+	json_t* faceplateJ = json_object_get(rootJ, "faceplate");
+	if (json_is_string(faceplateJ)) {
+		faceplate::modeFromName(json_string_value(faceplateJ), faceplateMode);
+	}
+	else {
+		json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
+		if (json_is_boolean(panelJ) && json_is_true(panelJ)) {
+			faceplateMode = faceplate::Mode::BLACKOUT;
+		}
 	}
 }
 
@@ -149,10 +156,20 @@ void QuattWidget::appendContextMenu(Menu* menu) {
 	if (!quattModule) {
 		return;
 	}
-	menu->addChild(createCheckMenuItem("Classic faceplate", "",
-		[quattModule]() { return !quattModule->blackoutPanel; },
-		[quattModule]() { quattModule->blackoutPanel = false; }));
-	menu->addChild(createCheckMenuItem("Blackout faceplate", "",
-		[quattModule]() { return quattModule->blackoutPanel; },
-		[quattModule]() { quattModule->blackoutPanel = true; }));
+	menu->addChild(createCheckMenuItem("Default", "",
+		[quattModule]() { return faceplate::policy.effectiveMode(quattModule->faceplateMode) == faceplate::Mode::DEFAULT; },
+		[quattModule]() { faceplate::policy.chooseMode(quattModule->faceplateMode, faceplate::Mode::DEFAULT); }));
+	menu->addChild(createCheckMenuItem("Classic", "",
+		[quattModule]() { return faceplate::policy.effectiveMode(quattModule->faceplateMode) == faceplate::Mode::CLASSIC; },
+		[quattModule]() { faceplate::policy.chooseMode(quattModule->faceplateMode, faceplate::Mode::CLASSIC); }));
+	menu->addChild(createCheckMenuItem("Blackout", "",
+		[quattModule]() { return faceplate::policy.effectiveMode(quattModule->faceplateMode) == faceplate::Mode::BLACKOUT; },
+		[quattModule]() { faceplate::policy.chooseMode(quattModule->faceplateMode, faceplate::Mode::BLACKOUT); }));
+	menu->addChild(new MenuSeparator);
+	menu->addChild(createCheckMenuItem("Apply to all Scrapcode modules", "",
+		[]() { return faceplate::policy.applyToAllModules; },
+		[quattModule]() {
+			faceplate::policy.setApplyToAllModules(
+				!faceplate::policy.applyToAllModules, quattModule->faceplateMode);
+		}));
 }

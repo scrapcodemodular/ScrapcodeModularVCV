@@ -28,8 +28,9 @@ struct OrandPanel : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		const bool useBlackoutPanel =
-			settings::preferDarkPanels || (module && module->blackoutPanel);
+		const faceplate::Mode mode = faceplate::policy.effectiveMode(
+			module ? module->faceplateMode : faceplate::Mode::DEFAULT);
+		const bool useBlackoutPanel = faceplate::usesBlackout(mode, settings::preferDarkPanels);
 		const char* panelPath = useBlackoutPanel
 			? "res/ORAND/ORAND-panel-blackout.png" : "res/ORAND/ORAND-panel.png";
 		std::shared_ptr<window::Image> image =
@@ -110,14 +111,20 @@ void Orand::process(const ProcessArgs&) {
 
 json_t* Orand::dataToJson() {
 	json_t* rootJ = json_object();
-	json_object_set_new(rootJ, "blackoutPanel", json_boolean(blackoutPanel));
+	json_object_set_new(rootJ, "faceplate", json_string(faceplate::modeName(faceplateMode)));
 	return rootJ;
 }
 
 void Orand::dataFromJson(json_t* rootJ) {
-	json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
-	if (json_is_boolean(panelJ)) {
-		blackoutPanel = json_is_true(panelJ);
+	json_t* faceplateJ = json_object_get(rootJ, "faceplate");
+	if (json_is_string(faceplateJ)) {
+		faceplate::modeFromName(json_string_value(faceplateJ), faceplateMode);
+	}
+	else {
+		json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
+		if (json_is_boolean(panelJ) && json_is_true(panelJ)) {
+			faceplateMode = faceplate::Mode::BLACKOUT;
+		}
 	}
 }
 
@@ -157,10 +164,20 @@ void OrandWidget::appendContextMenu(Menu* menu) {
 	if (!orandModule) {
 		return;
 	}
-	menu->addChild(createCheckMenuItem("Classic faceplate", "",
-		[orandModule]() { return !orandModule->blackoutPanel; },
-		[orandModule]() { orandModule->blackoutPanel = false; }));
-	menu->addChild(createCheckMenuItem("Blackout faceplate", "",
-		[orandModule]() { return orandModule->blackoutPanel; },
-		[orandModule]() { orandModule->blackoutPanel = true; }));
+	menu->addChild(createCheckMenuItem("Default", "",
+		[orandModule]() { return faceplate::policy.effectiveMode(orandModule->faceplateMode) == faceplate::Mode::DEFAULT; },
+		[orandModule]() { faceplate::policy.chooseMode(orandModule->faceplateMode, faceplate::Mode::DEFAULT); }));
+	menu->addChild(createCheckMenuItem("Classic", "",
+		[orandModule]() { return faceplate::policy.effectiveMode(orandModule->faceplateMode) == faceplate::Mode::CLASSIC; },
+		[orandModule]() { faceplate::policy.chooseMode(orandModule->faceplateMode, faceplate::Mode::CLASSIC); }));
+	menu->addChild(createCheckMenuItem("Blackout", "",
+		[orandModule]() { return faceplate::policy.effectiveMode(orandModule->faceplateMode) == faceplate::Mode::BLACKOUT; },
+		[orandModule]() { faceplate::policy.chooseMode(orandModule->faceplateMode, faceplate::Mode::BLACKOUT); }));
+	menu->addChild(new MenuSeparator);
+	menu->addChild(createCheckMenuItem("Apply to all Scrapcode modules", "",
+		[]() { return faceplate::policy.applyToAllModules; },
+		[orandModule]() {
+			faceplate::policy.setApplyToAllModules(
+				!faceplate::policy.applyToAllModules, orandModule->faceplateMode);
+		}));
 }

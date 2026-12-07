@@ -1,5 +1,6 @@
 #pragma once
 
+#include "faceplate.hpp"
 #include "plugin.hpp"
 #include "wonk_dsp.hpp"
 
@@ -40,7 +41,7 @@ struct Wonk : Module {
 	bool gateMode = false;
 	bool fastLoop = false;
 	bool longRelease = false;
-	bool blackoutPanel = false;
+	faceplate::Mode faceplateMode = faceplate::Mode::DEFAULT;
 
 	dsp::SchmittTrigger inputTriggers[4];
 	wonk::Envelope envelopes[4];

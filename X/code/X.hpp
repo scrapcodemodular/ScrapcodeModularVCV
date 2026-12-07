@@ -1,5 +1,6 @@
 #pragma once
 
+#include "faceplate.hpp"
 #include "plugin.hpp"
 #include "x_dsp.hpp"
 
@@ -32,7 +33,7 @@ struct XModule : Module {
 
 	XModule();
 	void process(const ProcessArgs& args) override;
-	bool blackoutPanel = false;
+	faceplate::Mode faceplateMode = faceplate::Mode::DEFAULT;
 	json_t* dataToJson() override;
 	void dataFromJson(json_t* rootJ) override;
 };

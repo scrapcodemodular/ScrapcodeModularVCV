@@ -1,5 +1,6 @@
 #pragma once
 
+#include "faceplate.hpp"
 #include "plugin.hpp"
 #include "quatt_dsp.hpp"
 
@@ -26,7 +27,7 @@ struct Quatt : Module {
 		NUM_OUTPUTS
 	};
 
-	bool blackoutPanel = false;
+	faceplate::Mode faceplateMode = faceplate::Mode::DEFAULT;
 
 	Quatt();
 	void process(const ProcessArgs& args) override;

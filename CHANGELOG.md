@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.18 - 2026-12-07
+
+- Adds a persistent, enabled-by-default option to apply faceplate choices across all Scrapcode modules.
+
+## 2.0.17 - 2026-12-07
+
+- Adds Default, Classic, and Blackout faceplate choices, with Default following Rack's dark-panel preference.
+
 Release history before 2.0.15 is not included.
 
 ## 2.0.16 - 2026-12-02

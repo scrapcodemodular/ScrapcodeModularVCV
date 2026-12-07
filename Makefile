@@ -1,5 +1,5 @@
 SLUG := scrapcode-modular
-VERSION := 2.0.16
+VERSION := 2.0.18
 SOURCES += code/plugin.cpp \
 	AXIOM/code/Axiom.cpp \
 	WONK/code/Wonk.cpp \
@@ -28,6 +28,8 @@ endif
 
 .PHONY: test
 test:
+	$(CXX) -std=c++11 -Wall -Wextra -pedantic -Icode code/faceplate_test.cpp -o /tmp/faceplate-test
+	/tmp/faceplate-test
 	$(CXX) -std=c++11 -Wall -Wextra -pedantic -IAXIOM/code AXIOM/tests/axiom_dsp_test.cpp -o /tmp/axiom-dsp-test
 	/tmp/axiom-dsp-test
 	$(CXX) -std=c++11 -Wall -Wextra -pedantic -IWONK/code WONK/tests/wonk_dsp_test.cpp -o /tmp/wonk-dsp-test

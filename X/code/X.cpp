@@ -28,8 +28,9 @@ struct XPanel : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		const bool useBlackoutPanel =
-			settings::preferDarkPanels || (module && module->blackoutPanel);
+		const faceplate::Mode mode = faceplate::policy.effectiveMode(
+			module ? module->faceplateMode : faceplate::Mode::DEFAULT);
+		const bool useBlackoutPanel = faceplate::usesBlackout(mode, settings::preferDarkPanels);
 		const char* panelPath = useBlackoutPanel
 			? "res/X/X-panel-blackout.png" : "res/X/X-panel.png";
 		std::shared_ptr<window::Image> image =
@@ -101,14 +102,20 @@ void XModule::process(const ProcessArgs&) {
 
 json_t* XModule::dataToJson() {
 	json_t* rootJ = json_object();
-	json_object_set_new(rootJ, "blackoutPanel", json_boolean(blackoutPanel));
+	json_object_set_new(rootJ, "faceplate", json_string(faceplate::modeName(faceplateMode)));
 	return rootJ;
 }
 
 void XModule::dataFromJson(json_t* rootJ) {
-	json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
-	if (json_is_boolean(panelJ)) {
-		blackoutPanel = json_is_true(panelJ);
+	json_t* faceplateJ = json_object_get(rootJ, "faceplate");
+	if (json_is_string(faceplateJ)) {
+		faceplate::modeFromName(json_string_value(faceplateJ), faceplateMode);
+	}
+	else {
+		json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
+		if (json_is_boolean(panelJ) && json_is_true(panelJ)) {
+			faceplateMode = faceplate::Mode::BLACKOUT;
+		}
 	}
 }
 
@@ -156,10 +163,20 @@ void XWidget::appendContextMenu(Menu* menu) {
 	if (!xModule) {
 		return;
 	}
-	menu->addChild(createCheckMenuItem("Classic faceplate", "",
-		[xModule]() { return !xModule->blackoutPanel; },
-		[xModule]() { xModule->blackoutPanel = false; }));
-	menu->addChild(createCheckMenuItem("Blackout faceplate", "",
-		[xModule]() { return xModule->blackoutPanel; },
-		[xModule]() { xModule->blackoutPanel = true; }));
+	menu->addChild(createCheckMenuItem("Default", "",
+		[xModule]() { return faceplate::policy.effectiveMode(xModule->faceplateMode) == faceplate::Mode::DEFAULT; },
+		[xModule]() { faceplate::policy.chooseMode(xModule->faceplateMode, faceplate::Mode::DEFAULT); }));
+	menu->addChild(createCheckMenuItem("Classic", "",
+		[xModule]() { return faceplate::policy.effectiveMode(xModule->faceplateMode) == faceplate::Mode::CLASSIC; },
+		[xModule]() { faceplate::policy.chooseMode(xModule->faceplateMode, faceplate::Mode::CLASSIC); }));
+	menu->addChild(createCheckMenuItem("Blackout", "",
+		[xModule]() { return faceplate::policy.effectiveMode(xModule->faceplateMode) == faceplate::Mode::BLACKOUT; },
+		[xModule]() { faceplate::policy.chooseMode(xModule->faceplateMode, faceplate::Mode::BLACKOUT); }));
+	menu->addChild(new MenuSeparator);
+	menu->addChild(createCheckMenuItem("Apply to all Scrapcode modules", "",
+		[]() { return faceplate::policy.applyToAllModules; },
+		[xModule]() {
+			faceplate::policy.setApplyToAllModules(
+				!faceplate::policy.applyToAllModules, xModule->faceplateMode);
+		}));
 }

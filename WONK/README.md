@@ -31,6 +31,6 @@ The physical module is 8 HP and 44 mm deep, with a listed draw of 18 mA at +12 V
 
 ## Faceplates
 
-Choose **Classic faceplate** or **Blackout faceplate** from the module's right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork.
+Choose **Default**, **Classic**, or **Blackout** from the module's right-click menu. Default follows Rack's **View > Choose dark panels if available** preference; Classic and Blackout explicitly select their respective artwork. **Apply to all Scrapcode modules** is enabled by default, so a faceplate choice applies to every Scrapcode module in the patch; turn it off for per-module choices.
 
 Build, test, and install WONK with the other modules from the [combined plugin root](../README.md).

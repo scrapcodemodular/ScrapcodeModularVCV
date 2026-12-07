@@ -15,7 +15,7 @@ QUATT is monophonic. Each input uses only its first channel, and all outputs are
 
 ## Faceplates
 
-Choose **Classic faceplate** or **Blackout faceplate** from the module's right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork.
+Choose **Default**, **Classic**, or **Blackout** from the module's right-click menu. Default follows Rack's **View > Choose dark panels if available** preference; Classic and Blackout explicitly select their respective artwork. **Apply to all Scrapcode modules** is enabled by default, so a faceplate choice applies to every Scrapcode module in the patch; turn it off for per-module choices.
 
 The visible jack artwork is paired with active Rack patch points. QUATT's knobs use AXIOM's small-knob graphic.
 

@@ -27,7 +27,7 @@ Tooltips report the current Hits count over sequence length and the active Steps
 
 ## Faceplates
 
-Choose **Classic faceplate** or **Blackout faceplate** from the module's right-click menu. Rack's **View > Use dark panels if available** preference selects the Blackout artwork.
+Choose **Default**, **Classic**, or **Blackout** from the module's right-click menu. Default follows Rack's **View > Choose dark panels if available** preference; Classic and Blackout explicitly select their respective artwork. **Apply to all Scrapcode modules** is enabled by default, so a faceplate choice applies to every Scrapcode module in the patch; turn it off for per-module choices.
 
 AXIOM's faceplate artwork supplies the visible jack sockets; active Rack patch points are aligned over them.
 

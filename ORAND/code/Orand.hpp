@@ -1,5 +1,6 @@
 #pragma once
 
+#include "faceplate.hpp"
 #include "plugin.hpp"
 #include "orand_dsp.hpp"
 
@@ -30,7 +31,7 @@ struct Orand : Module {
 
 	Orand();
 	void process(const ProcessArgs& args) override;
-	bool blackoutPanel = false;
+	faceplate::Mode faceplateMode = faceplate::Mode::DEFAULT;
 	json_t* dataToJson() override;
 	void dataFromJson(json_t* rootJ) override;
 };

@@ -154,8 +154,9 @@ struct WonkPanel : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		const bool useBlackoutPanel =
-			settings::preferDarkPanels || (module && module->blackoutPanel);
+		const faceplate::Mode mode = faceplate::policy.effectiveMode(
+			module ? module->faceplateMode : faceplate::Mode::DEFAULT);
+		const bool useBlackoutPanel = faceplate::usesBlackout(mode, settings::preferDarkPanels);
 		const char* panelPath = useBlackoutPanel
 			? "res/WONK/WONK-panel-blackout.png" : "res/WONK/WONK-panel.png";
 		std::shared_ptr<window::Image> image =
@@ -351,7 +352,7 @@ json_t* Wonk::dataToJson() {
 	setJsonBool(rootJ, "gateMode", gateMode);
 	setJsonBool(rootJ, "fastLoop", fastLoop);
 	setJsonBool(rootJ, "longRelease", longRelease);
-	setJsonBool(rootJ, "blackoutPanel", blackoutPanel);
+	json_object_set_new(rootJ, "faceplate", json_string(faceplate::modeName(faceplateMode)));
 	return rootJ;
 }
 
@@ -388,7 +389,16 @@ void Wonk::dataFromJson(json_t* rootJ) {
 			longRelease = !json_is_true(item);
 		}
 	}
-	readJsonBool(rootJ, "blackoutPanel", blackoutPanel);
+	item = json_object_get(rootJ, "faceplate");
+	if (json_is_string(item)) {
+		faceplate::modeFromName(json_string_value(item), faceplateMode);
+	}
+	else {
+		item = json_object_get(rootJ, "blackoutPanel");
+		if (json_is_boolean(item) && json_is_true(item)) {
+			faceplateMode = faceplate::Mode::BLACKOUT;
+		}
+	}
 }
 
 WonkWidget::WonkWidget(Wonk* module) {
@@ -455,10 +465,20 @@ void WonkWidget::appendContextMenu(Menu* menu) {
 	menu->addChild(createBoolPtrMenuItem("Long Release", "", &wonkModule->longRelease));
 	menu->addChild(new MenuSeparator);
 	menu->addChild(createMenuLabel("Faceplate"));
-	menu->addChild(createCheckMenuItem("Classic faceplate", "",
-		[wonkModule]() { return !wonkModule->blackoutPanel; },
-		[wonkModule]() { wonkModule->blackoutPanel = false; }));
-	menu->addChild(createCheckMenuItem("Blackout faceplate", "",
-		[wonkModule]() { return wonkModule->blackoutPanel; },
-		[wonkModule]() { wonkModule->blackoutPanel = true; }));
+	menu->addChild(createCheckMenuItem("Default", "",
+		[wonkModule]() { return faceplate::policy.effectiveMode(wonkModule->faceplateMode) == faceplate::Mode::DEFAULT; },
+		[wonkModule]() { faceplate::policy.chooseMode(wonkModule->faceplateMode, faceplate::Mode::DEFAULT); }));
+	menu->addChild(createCheckMenuItem("Classic", "",
+		[wonkModule]() { return faceplate::policy.effectiveMode(wonkModule->faceplateMode) == faceplate::Mode::CLASSIC; },
+		[wonkModule]() { faceplate::policy.chooseMode(wonkModule->faceplateMode, faceplate::Mode::CLASSIC); }));
+	menu->addChild(createCheckMenuItem("Blackout", "",
+		[wonkModule]() { return faceplate::policy.effectiveMode(wonkModule->faceplateMode) == faceplate::Mode::BLACKOUT; },
+		[wonkModule]() { faceplate::policy.chooseMode(wonkModule->faceplateMode, faceplate::Mode::BLACKOUT); }));
+	menu->addChild(new MenuSeparator);
+	menu->addChild(createCheckMenuItem("Apply to all Scrapcode modules", "",
+		[]() { return faceplate::policy.applyToAllModules; },
+		[wonkModule]() {
+			faceplate::policy.setApplyToAllModules(
+				!faceplate::policy.applyToAllModules, wonkModule->faceplateMode);
+		}));
 }

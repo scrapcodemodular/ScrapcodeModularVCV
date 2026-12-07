@@ -271,8 +271,9 @@ struct AxiomPanel : Widget {
 	}
 
 	void draw(const DrawArgs& args) override {
-		const bool useBlackoutPanel =
-			settings::preferDarkPanels || (module && module->blackoutPanel);
+		const faceplate::Mode mode = faceplate::policy.effectiveMode(
+			module ? module->faceplateMode : faceplate::Mode::DEFAULT);
+		const bool useBlackoutPanel = faceplate::usesBlackout(mode, settings::preferDarkPanels);
 		const char* panelPath = useBlackoutPanel
 			? "res/AXIOM/AXIOM-panel-blackout.png" : "res/AXIOM/AXIOM-panel.png";
 		std::shared_ptr<window::Image> image =
@@ -576,14 +577,20 @@ void Axiom::advanceSequencer() {
 
 json_t* Axiom::dataToJson() {
 	json_t* rootJ = json_object();
-	json_object_set_new(rootJ, "blackoutPanel", json_boolean(blackoutPanel));
+	json_object_set_new(rootJ, "faceplate", json_string(faceplate::modeName(faceplateMode)));
 	return rootJ;
 }
 
 void Axiom::dataFromJson(json_t* rootJ) {
-	json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
-	if (json_is_boolean(panelJ)) {
-		blackoutPanel = json_is_true(panelJ);
+	json_t* faceplateJ = json_object_get(rootJ, "faceplate");
+	if (json_is_string(faceplateJ)) {
+		faceplate::modeFromName(json_string_value(faceplateJ), faceplateMode);
+	}
+	else {
+		json_t* panelJ = json_object_get(rootJ, "blackoutPanel");
+		if (json_is_boolean(panelJ) && json_is_true(panelJ)) {
+			faceplateMode = faceplate::Mode::BLACKOUT;
+		}
 	}
 }
 
@@ -648,10 +655,20 @@ void AxiomWidget::appendContextMenu(Menu* menu) {
 	if (!axiomModule) {
 		return;
 	}
-	menu->addChild(createCheckMenuItem("Classic faceplate", "",
-		[axiomModule]() { return !axiomModule->blackoutPanel; },
-		[axiomModule]() { axiomModule->blackoutPanel = false; }));
-	menu->addChild(createCheckMenuItem("Blackout faceplate", "",
-		[axiomModule]() { return axiomModule->blackoutPanel; },
-		[axiomModule]() { axiomModule->blackoutPanel = true; }));
+	menu->addChild(createCheckMenuItem("Default", "",
+		[axiomModule]() { return faceplate::policy.effectiveMode(axiomModule->faceplateMode) == faceplate::Mode::DEFAULT; },
+		[axiomModule]() { faceplate::policy.chooseMode(axiomModule->faceplateMode, faceplate::Mode::DEFAULT); }));
+	menu->addChild(createCheckMenuItem("Classic", "",
+		[axiomModule]() { return faceplate::policy.effectiveMode(axiomModule->faceplateMode) == faceplate::Mode::CLASSIC; },
+		[axiomModule]() { faceplate::policy.chooseMode(axiomModule->faceplateMode, faceplate::Mode::CLASSIC); }));
+	menu->addChild(createCheckMenuItem("Blackout", "",
+		[axiomModule]() { return faceplate::policy.effectiveMode(axiomModule->faceplateMode) == faceplate::Mode::BLACKOUT; },
+		[axiomModule]() { faceplate::policy.chooseMode(axiomModule->faceplateMode, faceplate::Mode::BLACKOUT); }));
+	menu->addChild(new MenuSeparator);
+	menu->addChild(createCheckMenuItem("Apply to all Scrapcode modules", "",
+		[]() { return faceplate::policy.applyToAllModules; },
+		[axiomModule]() {
+			faceplate::policy.setApplyToAllModules(
+				!faceplate::policy.applyToAllModules, axiomModule->faceplateMode);
+		}));
 }
